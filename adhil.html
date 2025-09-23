@@ -1,0 +1,81 @@
+<!doctype html>
+            <h3>Self-hosted</h3>
+            <p>Run on your servers or in the cloud with a single Docker command.</p>
+          </div>
+          <div class="feature">
+            <h3>Extensible</h3>
+            <p>Custom integrations and nodes — plug in your APIs or databases.</p>
+          </div>
+          <div class="feature">
+            <h3>Secure</h3>
+            <p>Role-based access, encryption, and audit logging options.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="preview">
+        <div class="card mock">
+          <div>
+            <strong>Preview</strong>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">Drag & drop visual workflow canvas — screenshot here.</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Contact / Request Demo</h3>
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@email.com" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us what you'd like..." required></textarea>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end">
+              <button type="submit" class="btn">Send</button>
+              <button type="button" class="btn ghost" onclick="document.getElementById('contactForm').reset()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </section>
+    <section class="card" style="margin-top:22px">
+      <h3 style="margin-top:0">How to deploy</h3>
+      <ol style="color:var(--muted)">
+        <li>Initialize a Git repo and push this file to GitHub.</li>
+        <li>Enable GitHub Pages from repository settings (use the main branch & / (root)).</li>
+        <li>Or deploy to Netlify/Vercel: drag & drop the repo or connect Git for automatic builds.</li>
+      </ol>
+      <pre style="background:rgba(0,0,0,0.18);padding:12px;border-radius:8px;color:var(--muted);overflow:auto"># Quick local preview
+# Save as index.html and run (mac/linux):
+python3 -m http.server 8000
+# then open http://localhost:8000
+</pre>
+    </section>
+    <footer>
+      <div>© <span id="year"></span> My Project — Built with ❤️</div>
+      <div style="color:var(--muted)">Made for demos • Edit freely</div>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Please fill all fields.');
+        return false;
+      }
+      // Demo behavior: show a message. Replace with real API call when ready.
+      alert('Thanks, ' + name + '! Your message has been received.');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
